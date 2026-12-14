@@ -16,3 +16,8 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "IMAGENES"
 bucket_name = "taller-creativo-imagenes"
+
+
+cM8vQ2xL7nR4sT9wZ3dF6gH1jK5pA0eB7uC2mY8vQ3xT5nZ9wD4fG6hJ1kL7pA0s
+
+JWT_SECRET
