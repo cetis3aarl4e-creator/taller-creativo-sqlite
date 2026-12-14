@@ -1,102 +1,180 @@
-# Despliegue en Cloudflare Pages (D1 + R2)
+# Despliegue en Cloudflare Pages con SQLite (D1 + R2)
 
-Requisitos: cuenta de Cloudflare, Node 22.5 o superior (para `node:sqlite` y `npx wrangler`) y el repositorio en GitHub.
+Guía paso a paso para publicar la tienda **Taller Creativo EK (versión SQLite)** en Cloudflare.
 
-## 1. Crear la base D1
+- Repositorio: `https://github.com/cetis3aarl4e-creator/taller-creativo-sqlite`
+- Carpeta local: `Reporte_Final\hosting_alternativo\sqlite`
+- Cómo funciona: la tienda y sus archivos son estáticos; el panel habla con **D1** (base SQLite de Cloudflare) y las imágenes se guardan en **R2**. Los archivos de datos (`site/assets/ek-*.js`) se regeneran en cada build a partir de D1.
 
-```bash
+## Antes de empezar
+
+- Cuenta de Cloudflare.
+- Node 20 o superior (recomendado 22) para `npx wrangler`.
+- El repositorio en GitHub (cuenta `cetis3aarl4e-creator`) conectado a tu Cloudflare.
+
+## Paso 0. Preparar la terminal y entrar a Cloudflare
+
+```powershell
+cd "C:\Users\luisa\Music\tec\Reporte_Final\hosting_alternativo\sqlite"
+npx wrangler login
+```
+
+`wrangler login` abre el navegador para autorizar tu cuenta de Cloudflare. Se hace una sola vez.
+
+## Paso 1. Crear la base D1
+
+```powershell
 npx wrangler d1 create taller-creativo-sqlite
 ```
 
-Copia el `database_id` que imprime y pégalo en `wrangler.toml`, en el campo `database_id`. El binding ya se llama `DB` y apunta a `migrations/`.
+Te devuelve un `database_id` (un UUID). Cópialo y reemplaza en `wrangler.toml`:
 
-## 2. Cargar el esquema y los datos
+```toml
+database_id = "REEMPLAZA_CON_TU_DATABASE_ID"
+```
 
-La forma más corta es importar todo en un solo archivo SQL (esquema + datos):
+Si pierdes el ID: `npx wrangler d1 list`. Si Wrangler te ofrece actualizar `wrangler.toml` automáticamente, acepta.
 
-```bash
+## Paso 2. Cargar el esquema y los datos
+
+**Atajo: todo en un solo archivo SQL** (esquema de las 19 tablas + datos de la tienda):
+
+```powershell
 npx wrangler d1 execute DB --remote --file=db/d1_import.sql --yes
 ```
 
-`DB` es el binding de `wrangler.toml` (también sirve el nombre `taller-creativo-sqlite`). `db/d1_import.sql` es la unión de `migrations/0001_schema.sql` y `migrations/0002_seed.sql`; si regeneras la base, créalo con `node build/crear-import-d1.mjs`.
+- `DB` es el binding de `wrangler.toml` (también sirve `taller-creativo-sqlite`).
+- `db/d1_import.sql` es la unión de `migrations/0001_schema.sql` y `migrations/0002_seed.sql`. Si regeneras la base, créalo con `node build/crear-import-d1.mjs`.
+- Cloudflare D1 no importa un archivo `.sqlite3` directo; por eso se usa el SQL.
 
-Alternativa con el sistema de migraciones:
+**Alternativa con migraciones:**
 
-```bash
+```powershell
 npx wrangler d1 migrations apply taller-creativo-sqlite --remote
 ```
 
-Comprueba:
+**Si el archivo grande falla, carga por partes:**
 
-```bash
+```powershell
+npx wrangler d1 execute taller-creativo-sqlite --remote --file=migrations/0001_schema.sql --yes
+npx wrangler d1 execute taller-creativo-sqlite --remote --file=migrations/0002_seed.sql --yes
+```
+
+**Verificar:**
+
+```powershell
 npx wrangler d1 execute DB --remote --command "SELECT COUNT(*) AS n FROM Producto" --yes
 ```
 
-Debe responder `101`.
+Debe responder **101**.
 
-## 3. Crear el bucket R2 para imágenes
+## Paso 3. Crear el bucket R2 para las imágenes
 
-```bash
+```powershell
 npx wrangler r2 bucket create taller-creativo-imagenes
 ```
 
-El binding `IMAGENES` ya está declarado en `wrangler.toml`. Las imágenes subidas se sirven con la función `functions/img/uploads/[[path]].js` en la ruta `/img/uploads/...`.
+El binding se llama `IMAGENES` en `wrangler.toml`. Las imágenes subidas se sirven en `/img/uploads/...` con la función `functions/img/uploads/[[path]].js`.
 
-## 4. Crear el proyecto de Pages
+## Paso 4. Crear el proyecto en Pages
 
-1. En Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** y elige el repositorio `taller-creativo-sqlite`.
-2. Configuración de build:
+1. Entra a Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Autoriza GitHub y elige el repositorio **`taller-creativo-sqlite`**.
+3. Configuración del build:
    - **Framework preset:** None
    - **Build command:** `npm install && node build/build-d1.mjs`
    - **Build output directory:** `site`
    - **Root directory:** `/` (la raíz del repo)
-3. En **Settings → Environment variables** (Production y Preview) agrega:
+4. Guarda y deja que haga el primer despliegue.
 
-   | Variable | Para qué sirve |
-   |---|---|
-   | `CLOUDFLARE_ACCOUNT_ID` | El ID de tu cuenta (aparece en la URL del panel) |
-   | `D1_DATABASE_ID` | El `database_id` del paso 1 |
-   | `CLOUDFLARE_API_TOKEN` | Token con permiso **Account > D1 > Edit** (para que el build lea D1) |
-   | `JWT_SECRET` | Firma de las sesiones (texto largo y aleatorio) |
-   | `PUBLIC_URL` | Dominio final, p. ej. `https://taller-creativo-sqlite.pages.dev` |
-   | `STRIPE_SECRET_KEY` | Pagos con tarjeta |
-   | `STRIPE_WEBHOOK_SECRET` | Verificación del webhook de Stripe |
-   | `MERCADO_PAGO_ACCESS_TOKEN` | Pagos con Mercado Pago |
-   | `RESEND_API_KEY` | Correo de facturas |
-   | `EMAIL_FROM` | Remitente, p. ej. `Taller Creativo EK <onboarding@resend.dev>` |
-   | `DEPLOY_HOOK_URL` | Para el botón "Publicar cambios" del panel (paso 6) |
+## Paso 5. Variables de entorno
 
-   El token se crea en **My Profile → API Tokens → Create Token → Custom token**: permiso **Account / D1 / Edit** y recurso *tu cuenta*. No hace falta dar permisos de Pages.
+En el proyecto → **Settings → Environment variables** agrega (al menos en **Production**):
 
-4. En **Settings → Bindings** verifica que aparezcan `DB` (D1, base `taller-creativo-sqlite`) y `IMAGENES` (R2, bucket `taller-creativo-imagenes`). Si no aparecen, agrégalos a mano (son los mismos de `wrangler.toml`).
+| Variable | Valor / para qué sirve |
+|---|---|
+| `CLOUDFLARE_ACCOUNT_ID` | El ID de tu cuenta (lo ves en la URL del panel de Cloudflare) |
+| `D1_DATABASE_ID` | El `database_id` del paso 1 |
+| `CLOUDFLARE_API_TOKEN` | Token con permiso **Account → D1 → Edit** (para que el build lea D1) |
+| `JWT_SECRET` | Texto largo y aleatorio que firma las sesiones |
+| `PUBLIC_URL` | `https://taller-creativo-sqlite.pages.dev` (o tu dominio) |
+| `STRIPE_SECRET_KEY` | Si usarás pagos con tarjeta |
+| `STRIPE_WEBHOOK_SECRET` | Secreto del webhook de Stripe |
+| `MERCADO_PAGO_ACCESS_TOKEN` | Si usarás Mercado Pago |
+| `RESEND_API_KEY` | Para enviar facturas por correo |
+| `EMAIL_FROM` | `Taller Creativo EK <onboarding@resend.dev>` |
+| `DEPLOY_HOOK_URL` | Para el botón “Publicar cambios” (paso 8) |
 
-> Si el build no encuentra las variables de D1, `build-d1.mjs` **no falla**: conserva los archivos estáticos que ya vienen en `site/assets`. Cuando sí las encuentra, regenera esos archivos desde D1 en cada despliegue.
+Marca como **secret** las claves sensibles.
 
-## 5. Primer despliegue
+**Cómo crear el token (`CLOUDFLARE_API_TOKEN`):** en Cloudflare, tu perfil → **API Tokens** → **Create Token** → **Custom token** → permiso **Account → D1 → Edit** → recurso tu cuenta. Cópialo. Solo lo usa el build para leer D1.
 
-Haz push a `main` o pulsa **Retry deployment**. Al terminar, abre la URL `*.pages.dev`.
+Para generar el `JWT_SECRET`:
 
-- Entra al panel: `/admin` → `admin@ek.com` / `admin123`.
-- Sube las imágenes que quieras (Productos, Variantes, Banners, Blog, Categorías). Se guardan en R2.
-- Configuración → activa o desactiva **modo catálogo** y **usuarios**.
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
-## 6. Publicar cambios
+## Paso 6. Verificar los bindings
 
-El panel guarda los cambios en D1 en el momento. La tienda pública usa archivos estáticos (`site/assets/ek-*.js`), así que hay que regenerarlos:
+En **Settings → Bindings** deben aparecer:
 
-1. En Pages → **Settings → Builds & deployments → Deploy hooks** → crea uno y copia la URL.
-2. Pégala en la variable `DEPLOY_HOOK_URL`.
-3. En el panel, pulsa **Publicar cambios**. Se dispara un nuevo despliegue y el build regenera los estáticos desde D1.
+- `DB` → D1 → base `taller-creativo-sqlite`
+- `IMAGENES` → R2 → bucket `taller-creativo-imagenes`
 
-## 7. Webhooks de pago
+Vienen declarados en `wrangler.toml`, pero si no aparecen, agrégalos a mano.
 
-En Stripe: endpoint `https://<tu-dominio>/api/webhook` (evento `checkout.session.completed`), y el secreto va en `STRIPE_WEBHOOK_SECRET`.
+> Si el build no encuentra las variables de D1, `build-d1.mjs` no falla: conserva los archivos estáticos que ya vienen en `site/assets`. Cuando sí las encuentra, regenera esos archivos desde D1 en cada despliegue.
 
-En Mercado Pago la URL de notificación se arma sola con `PUBLIC_URL`: `https://<tu-dominio>/api/webhook-mp`. Verifica que `PUBLIC_URL` sea el dominio público.
+## Paso 7. Re-desplegar y verificar
 
-## 8. Notas
+En **Deployments** pulsa **Retry deployment** (o haz un push). En el log del build debe verse:
 
-- **Modo catálogo**: al inicio `suspension: true` y `loginDeshabilitado: true`. Al desactivarlos desde el panel y publicar, vuelven los pagos y las cuentas.
-- **Imágenes**: las 9 que apuntaban a Supabase se vaciaron; súbelas de nuevo desde el panel.
-- **Usuarios**: `admin@ek.com` usa PBKDF2 (admin123). Los otros 3 conservan bcrypt; si en Cloudflare algún login de esos usuarios tarda o falla por límite de CPU, asígnales una contraseña nueva desde el panel (se guarda con PBKDF2).
-- **Base local**: `db/taller.db` es la misma base que se subió a D1; sirve para probar en Node/PHP o para volver a generar el seed.
+```text
+Generando estáticos desde D1…
+Listo: 101 productos, 22 categorías...
+```
+
+Luego abre `https://taller-creativo-sqlite.pages.dev`.
+
+## Paso 8. Deploy Hook (botón “Publicar cambios”)
+
+1. En el proyecto Pages → **Settings → Builds & deployments → Deploy hooks** → **Add deploy hook**.
+2. Nombre: `publicar`; rama: `main`.
+3. Copia la URL y pégala en la variable **`DEPLOY_HOOK_URL`**.
+4. Vuelve a desplegar una vez para que la función lea la variable.
+
+Así, cuando cambies algo en el panel y pulses **Publicar cambios**, se vuelve a generar el sitio desde D1.
+
+## Paso 9. Primeros ajustes en el panel
+
+- Abre `https://taller-creativo-sqlite.pages.dev/admin`
+- Entra con **admin@ek.com / admin123**.
+- **Cambia la contraseña del administrador.**
+- Vuelve a subir las imágenes: las 9 que estaban en Supabase se vaciaron. Súbelas desde Productos, Variantes, Banners, Blog y Categorías.
+- Si quieres habilitar cuentas y pagos en línea: **Configuración** → desactiva los interruptores de **modo catálogo** y **usuarios** → **Publicar cambios**. Al inicio vienen activados, como en la configuración original.
+
+## Paso 10. Webhooks de pago
+
+- **Stripe:** Developers → Webhooks → Add endpoint → `https://taller-creativo-sqlite.pages.dev/api/webhook` → evento `checkout.session.completed`. Copia el signing secret en `STRIPE_WEBHOOK_SECRET` y vuelve a desplegar.
+- **Mercado Pago:** la URL de notificación se arma con `PUBLIC_URL` (`/api/webhook-mp`). Asegúrate de que `PUBLIC_URL` sea tu dominio final.
+
+Si después pones dominio propio: agrégalo en **Custom domains**, cambia `PUBLIC_URL` y actualiza la URL del webhook de Stripe.
+
+## Si algo falla
+
+| Síntoma | Causa probable |
+|---|---|
+| El build dice “Sin CLOUDFLARE_ACCOUNT_ID…” | Faltan las variables del paso 5 en el entorno del build |
+| El panel dice “Base de datos no configurada” | Falta el binding `DB` (D1) |
+| No suben imágenes | Falta el bucket R2 o el binding `IMAGENES` |
+| Los cambios del panel no se ven en la tienda | No pulsaste **Publicar cambios** o falta `DEPLOY_HOOK_URL` |
+| `migrations apply` falla | Revisa el `database_id` en `wrangler.toml` o usa los comandos `d1 execute --file` del paso 2 |
+
+## Notas
+
+- **Modo catálogo:** al inicio `suspension: true` y `loginDeshabilitado: true`. Al desactivarlos desde el panel y publicar, vuelven los pagos y las cuentas.
+- **Imágenes:** las 9 que apuntaban a Supabase se vaciaron; súbelas de nuevo desde el panel.
+- **Usuarios:** `admin@ek.com` usa PBKDF2 (`admin123`). Los otros 3 conservan bcrypt; si en Cloudflare algún login de esos usuarios tarda o falla por límite de CPU, asígnales una contraseña nueva desde el panel (se guarda con PBKDF2).
+- **Base local:** `db/taller.db` es la misma base que se subió a D1; sirve para probar en Node/PHP o para volver a generar el seed.
+- **Repositorio público:** incluye la base con datos de los 4 usuarios y 5 pedidos (contraseñas cifradas). Si no quieres exponerlos, cambia el repositorio a privado.
