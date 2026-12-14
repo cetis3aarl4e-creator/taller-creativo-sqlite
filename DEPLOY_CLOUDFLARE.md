@@ -193,6 +193,7 @@ Si después pones dominio propio: agrégalo en **Custom domains**, cambia `PUBLI
 | No suben imágenes | Falta el bucket R2 o el binding `IMAGENES` |
 | Los cambios del panel no se ven en la tienda | No pulsaste **Publicar cambios** o falta `DEPLOY_HOOK_URL` |
 | `migrations apply` falla | Revisa el `database_id` en `wrangler.toml` o usa los comandos `d1 execute --file` del paso 2 |
+| Al pegar las reseñas dice «FOREIGN KEY constraint failed» | Faltan productos en D1 (un bloque no se aplicó). Vuelve a pegar 01, 02 y 03 en orden; los bloques usan `INSERT OR IGNORE` y no duplican. |
 
 ## Notas
 
@@ -211,6 +212,7 @@ Si no quieres usar la terminal ni instalar Node en tu PC, se puede hacer todo de
    - Al terminar, en la misma consola ejecuta `SELECT COUNT(*) FROM Producto;` → debe dar **101**.
    - D1 no tiene botón para subir un `.db` ni un `.sql`; por eso se pega en la Console. Los bloques están validados (101 productos, 4 usuarios) y cada uno pesa ~50 KB.
    - Si algún bloque falla por tamaño, divídelo en dos: pega la primera mitad, Execute, y luego la segunda.
+   - Los bloques usan `INSERT OR IGNORE`: si ya pegaste algo, puedes volver a pegar 01 a 06 en orden sin duplicar. Si al llegar a las reseñas sale «FOREIGN KEY constraint failed», faltan productos: pega 01 y 02 completos, verifica `SELECT COUNT(*) FROM Producto;` (debe dar 101) y después sigue con 03, 04, 05 y 06.
 3. **Crear el bucket R2:** Cloudflare → **R2 → Create bucket** → `taller-creativo-imagenes`.
 4. **Crear el proyecto Pages:** **Workers & Pages → Create → Pages → Connect to Git** → elige el repo `taller-creativo-sqlite`.
    - Build command: `npm install && node build/build-d1.mjs`
