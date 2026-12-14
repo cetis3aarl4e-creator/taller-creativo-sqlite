@@ -5,7 +5,7 @@
 // ============================================================================
 import http from "node:http";
 import { readFile } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve, extname } from "node:path";
 
@@ -118,16 +118,22 @@ async function enviarWeb(res, response) {
 async function servirEstatico(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
   if (rel === "/") rel = "/index.html";
-  // Evitar salir de SITE_DIR
-  const full = resolve(SITE_DIR, "." + rel);
-  if (!full.startsWith(resolve(SITE_DIR))) { res.statusCode = 403; return res.end("Prohibido"); }
-  let archivo = full;
-  if (!extname(archivo)) archivo += ".html";
+  const base = resolve(SITE_DIR);
+  let full = resolve(base, "." + rel);
+  if (!full.startsWith(base)) { res.statusCode = 403; return res.end("Prohibido"); }
+  if (existsSync(full) && statSync(full).isDirectory()) {
+    if (!pathname.endsWith("/")) { res.statusCode = 301; res.setHeader("location", pathname + "/"); return res.end(); }
+    full = join(full, "index.html");
+  } else if (!extname(full)) {
+    if (existsSync(full + ".html")) full += ".html";
+    else if (existsSync(full) && statSync(full).isDirectory()) full = join(full, "index.html");
+    else full += ".html";
+  }
   try {
-    const data = await readFile(archivo);
+    const data = await readFile(full);
     res.statusCode = 200;
-    res.setHeader("content-type", MIME[extname(archivo).toLowerCase()] || "application/octet-stream");
-    res.setHeader("cache-control", archivo.includes("\\assets\\") || archivo.includes("/assets/") ? "public, max-age=300" : "no-cache");
+    res.setHeader("content-type", MIME[extname(full).toLowerCase()] || "application/octet-stream");
+    res.setHeader("cache-control", full.includes("\\assets\\") || full.includes("/assets/") ? "public, max-age=300" : "no-cache");
     res.end(data);
   } catch (e) {
     try {
@@ -154,7 +160,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     const url = new URL(req.url, "http://" + (req.headers.host || "localhost"));
-    const pathname = url.pathname.replace(/\/+$/, "") || "/";
+    const rawPathname = url.pathname;
+    const pathname = rawPathname.replace(/\/+$/, "") || "/";
 
     const handler = RUTAS[req.method + " " + pathname];
     if (handler) {
@@ -175,7 +182,7 @@ const server = http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ ok: false, error: "Ruta no encontrada" }));
     }
 
-    if (req.method === "GET" || req.method === "HEAD") return servirEstatico(req, res, pathname);
+    if (req.method === "GET" || req.method === "HEAD") return servirEstatico(req, res, rawPathname);
     res.statusCode = 405; res.end("Método no permitido");
   } catch (e) {
     console.error("Error:", e);

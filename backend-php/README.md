@@ -54,6 +54,16 @@ location /api/ {
 location ~ \.(db|sqlite|sqlite3|sql)$ { deny all; }
 ```
 
+## Prueba local (opcional)
+
+Con PHP instalado, desde la raíz del proyecto:
+
+```bash
+php -S 127.0.0.1:8001 -t site backend-php/_router_prueba.php
+```
+
+Abre `http://127.0.0.1:8001` (panel en `/admin`). El router de prueba manda `/api/*` a `api/index.php`; en producción esa regla la hace el `.htaccess`.
+
 ## Notas
 
 - Las contraseñas nuevas se guardan con PBKDF2; las antiguas (bcrypt) se verifican con `password_verify`.

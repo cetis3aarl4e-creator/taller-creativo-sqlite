@@ -1,7 +1,8 @@
-﻿node_modules/
+node_modules/
 .env
 backend-node/.env
 site/img/uploads/
 *.log
 .wrangler/
 .DS_Store
+build/_*.png

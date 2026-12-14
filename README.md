@@ -58,7 +58,11 @@ node build/build-sqlite.mjs # regenera site/assets desde db/taller.db
 node build/build-d1.mjs     # regenera site/assets desde D1 (requiere variables de Cloudflare)
 node backend-node/server.js # levanta la tienda en http://localhost:3000
 node build/prueba-node.mjs  # prueba de humo (login, panel, imágenes, publicar)
+python build/prueba-visual.py # prueba visual de la tienda (requiere Python + Playwright + Edge)
+python build/prueba-panel.py  # prueba visual del login y panel
 ```
+
+Para probar el backend PHP en local: `php -S 127.0.0.1:8001 -t site backend-php/_router_prueba.php` (ver `backend-php/README.md`).
 
 ## Despliegue
 

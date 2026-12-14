@@ -103,11 +103,13 @@ function verify_password($password, $stored) {
 // ------------------------------ Base de datos ------------------------------
 function ruta_db() {
   if (env('DB_PATH')) return env('DB_PATH');
+  if (is_file(__DIR__ . '/../../db/taller.db')) return __DIR__ . '/../../db/taller.db';
   if (is_file(__DIR__ . '/../db/taller.db')) return __DIR__ . '/../db/taller.db';
   return __DIR__ . '/../../db/taller.db';
 }
 function ruta_sitio() {
   if (env('SITE_DIR')) return rtrim(env('SITE_DIR'), '/');
+  if (is_dir(__DIR__ . '/../../site')) return __DIR__ . '/../../site';
   if (is_dir(__DIR__ . '/../site')) return __DIR__ . '/../site';
   return __DIR__ . '/..';
 }
