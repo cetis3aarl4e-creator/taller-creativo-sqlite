@@ -1,0 +1,11 @@
+Instrucciones para cargar la base en Cloudflare D1 sin comandos:
+
+1. En el panel de Cloudflare abre: Workers & Pages -> D1 -> tu base -> Console.
+2. Abre cada archivo en orden (01.sql, 02.sql, ...), copia todo su contenido,
+   pégalo en el recuadro de la consola y pulsa Execute.
+3. Al final, en la misma consola ejecuta:
+   SELECT COUNT(*) FROM Producto;
+   Debe responder 101.
+
+Cada bloque contiene varias sentencias SQL; la consola las ejecuta juntas.
+No borres ni reordenes los archivos.

@@ -9,6 +9,7 @@
     "export": "node build/exportar-supabase.mjs",
     "seed": "node build/generar-seed.mjs",
     "d1:sql": "node build/crear-import-d1.mjs",
+    "d1:console": "node build/crear-consola-d1.mjs",
     "dev": "node backend-node/server.js",
     "test": "node build/prueba-node.mjs"
   },

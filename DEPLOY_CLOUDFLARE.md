@@ -11,6 +11,7 @@ Guía paso a paso para publicar la tienda **Taller Creativo EK (versión SQLite)
 - Cuenta de Cloudflare.
 - Node 20 o superior (recomendado 22) para `npx wrangler`.
 - El repositorio en GitHub (cuenta `cetis3aarl4e-creator`) conectado a tu Cloudflare.
+- Si no quieres usar la terminal ni Node, ve a la sección [Alternativa sin comandos ni Node](#alternativa-sin-comandos-ni-node-solo-panel-de-cloudflare) al final.
 
 ## Paso 0. Preparar la terminal y entrar a Cloudflare
 
@@ -200,3 +201,24 @@ Si después pones dominio propio: agrégalo en **Custom domains**, cambia `PUBLI
 - **Usuarios:** `admin@ek.com` usa PBKDF2 (`admin123`). Los otros 3 conservan bcrypt; si en Cloudflare algún login de esos usuarios tarda o falla por límite de CPU, asígnales una contraseña nueva desde el panel (se guarda con PBKDF2).
 - **Base local:** `db/taller.db` es la misma base que se subió a D1; sirve para probar en Node/PHP o para volver a generar el seed.
 - **Repositorio público:** incluye la base con datos de los 4 usuarios y 5 pedidos (contraseñas cifradas). Si no quieres exponerlos, cambia el repositorio a privado.
+
+## Alternativa sin comandos ni Node (solo panel de Cloudflare)
+
+Si no quieres usar la terminal ni instalar Node en tu PC, se puede hacer todo desde el navegador. Lo único que no tiene botón de “subir archivo” es cargar los datos en D1; para eso se usa la pestaña **Console** de la base.
+
+1. **Crear la base D1:** en Cloudflare → **Workers & Pages → D1 → Create database** → nombre `taller-creativo-sqlite`.
+2. **Cargar esquema y datos:** abre la base → pestaña **Console**. En la carpeta `db/d1_console/` están los bloques `01.sql` a `06.sql`. Abre cada uno en orden, copia todo su contenido, pégalo en la consola y pulsa **Execute**.
+   - Al terminar, en la misma consola ejecuta `SELECT COUNT(*) FROM Producto;` → debe dar **101**.
+   - D1 no tiene botón para subir un `.db` ni un `.sql`; por eso se pega en la Console. Los bloques están validados (101 productos, 4 usuarios) y cada uno pesa ~50 KB.
+   - Si algún bloque falla por tamaño, divídelo en dos: pega la primera mitad, Execute, y luego la segunda.
+3. **Crear el bucket R2:** Cloudflare → **R2 → Create bucket** → `taller-creativo-imagenes`.
+4. **Crear el proyecto Pages:** **Workers & Pages → Create → Pages → Connect to Git** → elige el repo `taller-creativo-sqlite`.
+   - Build command: `npm install && node build/build-d1.mjs`
+   - Build output directory: `site`
+   - Root directory: `/`
+5. **Variables y bindings:** en el proyecto Pages → **Settings → Environment variables**, agrega las del Paso 5 (incluidos `CLOUDFLARE_ACCOUNT_ID`, `D1_DATABASE_ID`, `CLOUDFLARE_API_TOKEN`, `JWT_SECRET`, `PUBLIC_URL` y las de pagos). En **Settings → Bindings**, verifica `DB` (D1 `taller-creativo-sqlite`) e `IMAGENES` (R2 `taller-creativo-imagenes`).
+6. **Deploy Hook y webhooks:** igual que en los Pasos 8 y 10.
+
+**¿Y Node?** No lo necesitas en tu PC para desplegar por el panel: Cloudflare ejecuta `npm install && node build/build-d1.mjs` en sus propios servidores. Node solo hace falta si usas Wrangler desde tu computadora (la guía principal) o si quieres correr el backend Node en local.
+
+**Lo único manual** es pegar los 6 bloques en la Console de D1. La creación de la base, R2, Pages, variables, bindings, Deploy Hook y webhooks se hacen con clics en el panel.
