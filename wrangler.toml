@@ -9,7 +9,7 @@ pages_build_output_dir = "site"
 [[d1_databases]]
 binding = "DB"
 database_name = "taller-creativo-sqlite"
-database_id = "REEMPLAZA_CON_TU_DATABASE_ID"
+database_id = "cf495ae7-4a58-4327-b78b-8d040f4b0a6b"
 migrations_dir = "migrations"
 
 # Bucket R2 para las imágenes que suba el panel (binding IMAGENES).
