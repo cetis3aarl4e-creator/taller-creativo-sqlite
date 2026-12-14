@@ -83,6 +83,14 @@ npx wrangler d1 execute taller-creativo-sqlite --remote --file=migrations/0001_s
 npx wrangler d1 execute taller-creativo-sqlite --remote --file=migrations/0002_seed.sql --yes
 ```
 
+**Si la base ya tiene datos (por ejemplo, un intento anterior en la consola):** usa el import idempotente:
+
+```powershell
+npx wrangler d1 execute DB --remote --file=db/d1_import_idempotente.sql --yes
+```
+
+Crea las tablas que falten (`IF NOT EXISTS`) e inserta solo lo que no exista (`INSERT OR IGNORE`), sin duplicar.
+
 **Verificar:**
 
 ```powershell
