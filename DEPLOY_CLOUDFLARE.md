@@ -10,18 +10,26 @@ npx wrangler d1 create taller-creativo-sqlite
 
 Copia el `database_id` que imprime y pégalo en `wrangler.toml`, en el campo `database_id`. El binding ya se llama `DB` y apunta a `migrations/`.
 
-## 2. Aplicar el esquema y los datos
+## 2. Cargar el esquema y los datos
+
+La forma más corta es importar todo en un solo archivo SQL (esquema + datos):
+
+```bash
+npx wrangler d1 execute DB --remote --file=db/d1_import.sql --yes
+```
+
+`DB` es el binding de `wrangler.toml` (también sirve el nombre `taller-creativo-sqlite`). `db/d1_import.sql` es la unión de `migrations/0001_schema.sql` y `migrations/0002_seed.sql`; si regeneras la base, créalo con `node build/crear-import-d1.mjs`.
+
+Alternativa con el sistema de migraciones:
 
 ```bash
 npx wrangler d1 migrations apply taller-creativo-sqlite --remote
 ```
 
-Esto ejecuta `migrations/0001_schema.sql` (19 tablas) y `migrations/0002_seed.sql` (catálogo, usuarios, configuración).
-
 Comprueba:
 
 ```bash
-npx wrangler d1 execute taller-creativo-sqlite --remote --command "SELECT COUNT(*) AS n FROM Producto"
+npx wrangler d1 execute DB --remote --command "SELECT COUNT(*) AS n FROM Producto" --yes
 ```
 
 Debe responder `101`.

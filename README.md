@@ -56,6 +56,7 @@ wrangler.toml         Cloudflare Pages + D1 + R2
 npm install                 # instala bcryptjs (para verificar hashes bcrypt antiguos)
 node build/build-sqlite.mjs # regenera site/assets desde db/taller.db
 node build/build-d1.mjs     # regenera site/assets desde D1 (requiere variables de Cloudflare)
+node build/crear-import-d1.mjs # genera db/d1_import.sql (esquema + datos en un archivo)
 node backend-node/server.js # levanta la tienda en http://localhost:3000
 node build/prueba-node.mjs  # prueba de humo (login, panel, imágenes, publicar)
 python build/prueba-visual.py # prueba visual de la tienda (requiere Python + Playwright + Edge)
