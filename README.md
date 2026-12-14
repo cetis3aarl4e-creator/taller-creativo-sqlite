@@ -66,6 +66,10 @@ node build/prueba-node.mjs  # prueba de humo (login, panel, imágenes, publicar)
 - **Node:** ver [backend-node/README.md](backend-node/README.md).
 - **PHP:** ver [backend-php/README.md](backend-php/README.md).
 
+## Nota sobre datos y seguridad
+
+Este repositorio público incluye `db/taller.db`, `db/seed.sqlite.sql` y `migrations/0002_seed.sql`, que contienen el catálogo y datos reales de la tienda: correos y teléfonos de los 4 usuarios (contraseñas cifradas) y 5 pedidos históricos. Si no quieres exponer esa información, cambia el repositorio a **privado** o borra esos registros antes de publicar. La contraseña inicial del administrador es `admin123`; cámbiala en **Panel → Configuración → Usuarios** en cuanto despliegues.
+
 ## Notas
 
 - El botón **Publicar cambios** del panel: en Node/PHP regenera los archivos estáticos al instante; en Cloudflare dispara el Deploy Hook y el build vuelve a generar los archivos desde D1.
