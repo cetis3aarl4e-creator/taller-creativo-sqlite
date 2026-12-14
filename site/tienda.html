@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tienda · 100 artículos de MDF, DTF UV y personalizados · Taller Creativo EK</title>
+<meta name="description" content="Explora los 100 artículos de Taller Creativo EK: filtra por categoría, color, precio, talla y calificación. Decoración MDF, DTF UV, tazas, termos, llaveros y más.">
+<meta name="theme-color" content="#DA1D2A">
+<meta name="ek-version" content="230d790f4a-2026-12-09">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tallercreativoek.com/tienda.html">
+<meta property="og:title" content="Tienda · Taller Creativo EK">
+<meta property="og:description" content="Filtra y ordena los 100 artículos del taller: precio, color, categoría, talla y calificación.">
+<meta property="og:image" content="img/banner/og-taller-creativo-ek.jpg">
+
+<link rel="icon" href="img/favicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/favicon/favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://loremflickr.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="preload" href="assets/ek.css?v=230d790f4a" as="style">
+<link rel="stylesheet" href="assets/ek.css?v=230d790f4a">
+</head>
+<body>
+
+<div id="ek-progressbar" class="ek-progressbar"></div>
+<button class="ek-totop" id="ek-totop" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+<div class="ek-topbar">
+  <div class="ek-topbar__track">
+    <span class="ek-topbar__item">🚚 Envío gratis desde $999</span>
+    <span class="ek-topbar__item">🎨 Personalizamos con tu foto, nombre o logo</span>
+    <span class="ek-topbar__item">🔥 Ofertas de temporada activas</span>
+    <span class="ek-topbar__item">💬 Respuesta en minutos por WhatsApp</span>
+    <span class="ek-topbar__item">🚚 Envío gratis desde $999</span>
+    <span class="ek-topbar__item">🎨 Personalizamos con tu foto, nombre o logo</span>
+    <span class="ek-topbar__item">🔥 Ofertas de temporada activas</span>
+    <span class="ek-topbar__item">💬 Respuesta en minutos por WhatsApp</span>
+  </div>
+</div>
+
+<header class="ek-header">
+  <div class="ek-container ek-header__inner">
+    <a class="ek-logo" href="index.html" aria-label="Taller Creativo EK, inicio">
+      <img src="img/logo/logo-taller-creativo-ek.png" alt="Taller Creativo EK" width="116" height="54" onerror="this.onerror=null;this.src='https://placehold.co/300x140/DA1D2A/FFFFFF?text=Taller+Creativo+EK'">
+    </a>
+    <form class="ek-search" data-buscador role="search" action="tienda.html" method="get">
+      <i class="bi bi-search ek-search__ico"></i>
+      <input type="search" name="q" placeholder="Buscar: porta uvas, oso de graduación, taza mágica…" aria-label="Buscar artículos" autocomplete="off">
+      <button class="ek-search__btn" type="submit">Buscar</button>
+    </form>
+    <div class="ek-actions">
+      <a class="ek-action" href="https://wa.me/525562208987" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a class="ek-action" href="tienda.html?fav=1" title="Mis favoritos" aria-label="Favoritos"><i class="bi bi-heart"></i><span class="ek-action__count ek-hide" data-fav-count>0</span></a>
+      <a class="ek-action" href="carrito.html" title="Carrito" aria-label="Carrito"><i class="bi bi-cart3"></i><span class="ek-action__count ek-hide" data-cart-count>0</span></a>
+      <button class="ek-action ek-burger" data-toggle-sidebar aria-label="Menú de categorías"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+
+<nav class="ek-navbar" aria-label="Categorías principales">
+  <div class="ek-container ek-navbar__inner">
+    <button class="ek-navarrow" id="ek-nav-prev" type="button" aria-label="Desplazar categorías a la izquierda"><i class="bi bi-chevron-left"></i></button>
+    <div class="ek-navwrap">
+      <div class="ek-navscroll" id="ek-navscroll">
+        <div class="ek-nav__item"><a class="ek-nav__link" href="index.html">🎨 Inicio</a></div>
+        <div class="ek-nav__item"><a class="ek-nav__link" href="tienda.html">🛍️ Todo el catálogo</a></div>
+        <div class="ek-nav__item"><a class="ek-nav__link" href="contacto.html">📞 Contacto</a></div>
+      </div>
+    </div>
+    <button class="ek-navarrow" id="ek-nav-next" type="button" aria-label="Desplazar categorías a la derecha"><i class="bi bi-chevron-right"></i></button>
+  </div>
+</nav>
+
+<div class="ek-overlay" id="ek-overlay"></div>
+
+<main>
+  <div class="ek-container">
+    <nav class="ek-crumbs" aria-label="Ruta">
+      <a href="index.html">Inicio</a> <i class="bi bi-chevron-right"></i> <span id="ek-crumb-cat">Tienda</span>
+    </nav>
+  </div>
+
+  <div class="ek-layout ek-container">
+    <!-- ============ BARRA LATERAL DE CATEGORÍAS Y FILTROS ============ -->
+    <aside class="ek-sidebar" id="ek-sidebar" aria-label="Categorías y filtros"></aside>
+
+    <!-- ============ LISTADO DE ARTÍCULOS ============ -->
+    <section>
+      <header style="margin-bottom:18px">
+        <span class="ek-sec__kicker">Catálogo completo</span>
+        <h1 id="ek-cat-titulo" style="font-size:clamp(1.6rem,3.4vw,2.5rem)">🛍️ Todos los artículos</h1>
+        <p class="ek-muted" id="ek-cat-sub">Filtra por categoría, color, precio, talla o calificación.</p>
+      </header>
+      <div class="ek-pillstrip" id="ek-pills" aria-label="Subcategorías"></div>
+      <div class="ek-filtros-top" id="ek-filtros-top" aria-label="Filtros rápidos"></div>
+
+
+
+      <div class="ek-toolbar">
+        <div class="ek-toolbar__info" id="ek-cuenta"></div>
+        <div class="ek-row" style="gap:10px">
+          <button class="ek-btn ek-btn--azul ek-btn--sm ek-filters-btn" data-toggle-sidebar><i class="bi bi-funnel-fill"></i> Filtros</button>
+          <select class="ek-select" id="ek-orden" aria-label="Ordenar artículos">
+            <option value="relevancia">Ordenar: Relevancia</option>
+            <option value="vendidos">Más vendidos</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="estrellas">Mejor calificados</option>
+            <option value="descuento">Mayor descuento</option>
+            <option value="nuevos">Novedades</option>
+            <option value="nombre">Nombre (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ek-tags" id="ek-tags"></div>
+
+      <div class="ek-grid ek-grid--3" id="ek-productos">
+        <div class="ek-skeleton" style="height:340px"></div>
+        <div class="ek-skeleton" style="height:340px"></div>
+        <div class="ek-skeleton" style="height:340px"></div>
+        <div class="ek-skeleton" style="height:340px"></div>
+        <div class="ek-skeleton" style="height:340px"></div>
+        <div class="ek-skeleton" style="height:340px"></div>
+      </div>
+
+      <div class="ek-loadmore">
+        <button class="ek-btn ek-btn--azul ek-btn--lg ek-hide" id="ek-mas">Cargar más artículos <i class="bi bi-arrow-down-circle"></i></button>
+      </div>
+
+      <div class="ek-buy ek-mt" style="margin-top:34px">
+        <h2 style="font-size:1.35rem">¿No encuentras lo que buscas?</h2>
+        <p class="ek-muted">Tenemos 100 artículos en catálogo y también hacemos piezas totalmente nuevas. Mándanos tu idea por WhatsApp y la cotizamos el mismo día. Manejamos mayoreo para escuelas, empresas, bodas y eventos.</p>
+        <div class="ek-row" style="gap:10px">
+          <a class="ek-btn ek-btn--wa" href="https://wa.me/525562208987?text=Hola%2C%20busco%20un%20art%C3%ADculo%20que%20no%20vi%20en%20el%20cat%C3%A1logo" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Pedir personalizado</a>
+          <a class="ek-btn ek-btn--ghost" href="contacto.html"><i class="bi bi-envelope"></i> Formulario de contacto</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ek-footer">
+  <div class="ek-container">
+    <div class="ek-footer__cta">
+      <div>
+        <h3>¿Listo para tu pedido?</h3>
+        <p>Te contestamos en minutos por WhatsApp con precio, tiempo de entrega y vista previa de tu diseño.</p>
+      </div>
+      <a class="ek-btn ek-btn--blanco ek-btn--lg" href="https://wa.me/525562208987?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Escribir por WhatsApp</a>
+    </div>
+    <div class="ek-footer__cols">
+      <div class="ek-footer__col">
+        <div class="ek-footer__logo">
+          <img src="img/logo/logo-taller-creativo-ek.png" alt="Taller Creativo EK" width="116" height="54" onerror="this.onerror=null;this.src='https://placehold.co/300x140/DA1D2A/FFFFFF?text=Taller+Creativo+EK'">
+        </div>
+        <p style="font-size:.9rem">Detalles personalizados que dejan huella. Decoración en MDF, impresión DTF UV y regalos hechos a mano en México.</p>
+        <div class="ek-social">
+          <a class="wa" href="https://wa.me/525562208987" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a class="fb" href="https://www.facebook.com/Reqr2" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="ig" href="https://www.instagram.com/tallercreativoek" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="ml" href="mailto:tallercreativoek@gmail.com" aria-label="Correo"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+      <div class="ek-footer__col">
+        <h4>Temporada</h4>
+        <ul>
+          <li><a href="categoria.html?cat=navidad">🎄 Navidad</a></li>
+          <li><a href="categoria.html?cat=ano-nuevo">🍇 Año Nuevo</a></li>
+          <li><a href="categoria.html?cat=amor-amistad">💘 Amor y Amistad</a></li>
+          <li><a href="categoria.html?cat=graduacion">🎓 Graduación</a></li>
+          <li><a href="categoria.html?cat=dia-muertos">💀 Día de Muertos</a></li>
+          <li><a href="categoria.html?cat=dia-madres">💐 Día de las Madres</a></li>
+        </ul>
+      </div>
+      <div class="ek-footer__col">
+        <h4>Productos</h4>
+        <ul>
+          <li><a href="categoria.html?cat=mdf">🪵 Decoración MDF</a></li>
+          <li><a href="categoria.html?cat=dtf-uv">🖨️ DTF UV y Maquila</a></li>
+          <li><a href="categoria.html?cat=tazas-termos">☕ Tazas y Termos</a></li>
+          <li><a href="categoria.html?cat=lamparas">💡 Lámparas LED</a></li>
+          <li><a href="categoria.html?cat=bodas-eventos">💍 Bodas y Eventos</a></li>
+          <li><a href="tienda.html">🛍️ Todo el catálogo</a></li>
+        </ul>
+      </div>
+      <div class="ek-footer__col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/525562208987" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> +52 556 220 8987</a></li>
+          <li><a href="mailto:tallercreativoek@gmail.com"><i class="bi bi-envelope"></i> tallercreativoek@gmail.com</a></li>
+          <li><a href="mailto:ADZAJU90MX@GMAIL.COM"><i class="bi bi-envelope"></i> ADZAJU90MX@GMAIL.COM</a></li>
+          <li><i class="bi bi-clock"></i> Lun a Sáb · 9:00 a 19:00 h</li>
+          <li><i class="bi bi-geo-alt"></i> Ciudad de México · Envíos a todo el país</li>
+        </ul>
+        <form class="ek-news" onsubmit="event.preventDefault();EK_toast('¡Gracias! Te avisaremos de las promos','bi-envelope-check-fill');this.reset();">
+          <input type="email" placeholder="Tu correo para promos" aria-label="Correo" required>
+          <button class="ek-btn ek-btn--rojo ek-btn--sm" type="submit"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="ek-footer__bottom">
+      <span>© <span id="ek-anio">2025</span> Taller Creativo EK · Todos los derechos reservados.</span>
+      <div class="ek-pay"><span>SPEI</span><span>Mercado Pago</span><span>Clip</span><span>Visa</span><span>Mastercard</span><span>Efectivo</span><span>3, 6 y 9 MSI</span></div>
+    </div>
+    <div class="ek-legal">
+      <span id="ek-foot-legal">Los precios están expresados en pesos mexicanos (MXN) e incluyen impuestos.</span> Las imágenes son ilustrativas: al ser productos personalizados, el acabado final puede variar ligeramente.
+      Los artículos de temporada están sujetos a disponibilidad. Taller Creativo EK · Ciudad de México, México.
+    </div>
+  </div>
+</footer>
+
+<a class="ek-wa-float" href="https://wa.me/525562208987?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <i class="bi bi-whatsapp"></i><span>¿Te ayudamos?</span>
+</a>
+
+<noscript>
+  <div style="padding:20px;text-align:center;background:#FDECEE;color:#A8121D">
+    Activa JavaScript para ver el catálogo completo, o escríbenos directo por WhatsApp al <b>+52 556 220 8987</b>.
+  </div>
+</noscript>
+
+<script src="assets/ek-config.js?v=230d790f4a" defer></script>
+<script src="assets/ek-imagenes.js?v=230d790f4a" defer></script>
+<script src="assets/ek-subcategorias.js?v=230d790f4a" defer></script>
+<script src="assets/ek-data.js?v=230d790f4a" defer></script>
+<script src="assets/ek-blog-data.js?v=230d790f4a" defer></script>
+<script src="assets/ek-blog.js?v=230d790f4a" defer></script>
+<script src="assets/ek.js?v=230d790f4a" defer></script>
+<script src="assets/ek-personalizador.js?v=230d790f4a" defer></script>
+</body>
+</html>

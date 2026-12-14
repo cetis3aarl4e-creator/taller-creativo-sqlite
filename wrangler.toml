@@ -1,0 +1,16 @@
+# Cloudflare Pages + D1 (SQLite) + R2 (imágenes)
+name = "taller-creativo-sqlite"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "site"
+
+# Base de datos D1 (SQLite de Cloudflare). Pon aquí el database_id que te dé `wrangler d1 create`.
+[[d1_databases]]
+binding = "DB"
+database_name = "taller-creativo-sqlite"
+database_id = "REEMPLAZA_CON_TU_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Bucket R2 para las imágenes que suba el panel (binding IMAGENES).
+[[r2_buckets]]
+binding = "IMAGENES"
+bucket_name = "taller-creativo-imagenes"

@@ -1,0 +1,17 @@
+{
+  "name": "taller-creativo-sqlite",
+  "private": true,
+  "type": "module",
+  "description": "Tienda Taller Creativo EK adaptada a SQLite (D1 en Cloudflare, SQLite en Node/PHP), sin Supabase.",
+  "scripts": {
+    "build": "node build/build-d1.mjs",
+    "build:local": "node build/build-sqlite.mjs",
+    "export": "node build/exportar-supabase.mjs",
+    "seed": "node build/generar-seed.mjs",
+    "dev": "node backend-node/server.js",
+    "test": "node build/prueba-node.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}
