@@ -21,6 +21,28 @@ npx wrangler login
 
 `wrangler login` abre el navegador para autorizar tu cuenta de Cloudflare. Se hace una sola vez.
 
+### Verificar la cuenta (si tienes varias)
+
+```powershell
+npx wrangler whoami
+```
+
+Muestra el correo conectado y la tabla de cuentas con su **Account ID**. Ese es el Account ID que usará Wrangler para `d1 create`, `d1 execute` y `r2 bucket create`.
+
+- Compara ese ID con el que aparece en la URL del panel de cada navegador: `https://dash.cloudflare.com/<Account ID>/...`.
+- Si no es la cuenta correcta: `npx wrangler logout`, luego `npx wrangler login` y elige la cuenta en el navegador. Si el login se abre en el navegador equivocado, copia la URL de autorización al navegador correcto.
+- Alternativa con dos cuentas (más segura): crea un API Token en la cuenta correcta (**Account → D1 → Edit**) y, en la misma terminal, define:
+
+  ```powershell
+  $env:CLOUDFLARE_API_TOKEN = "tu_token"
+  $env:CLOUDFLARE_ACCOUNT_ID = "el_account_id_correcto"
+  npx wrangler whoami
+  ```
+
+- También puedes fijar la cuenta en `wrangler.toml` con `account_id = "..."` (al mismo nivel de `name`).
+
+> La base D1, el bucket R2, el proyecto de Pages y el token del build deben estar en **la misma cuenta**. Si creas D1 en una cuenta y Pages en la otra, el binding `DB` no aparecerá.
+
 ## Paso 1. Crear la base D1
 
 ```powershell

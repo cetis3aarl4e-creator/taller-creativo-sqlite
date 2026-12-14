@@ -1,5 +1,7 @@
 # Cloudflare Pages + D1 (SQLite) + R2 (imágenes)
 name = "taller-creativo-sqlite"
+# Si tienes varias cuentas de Cloudflare, fija aquí la correcta (o usa CLOUDFLARE_ACCOUNT_ID):
+# account_id = "tu_account_id"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "site"
 
