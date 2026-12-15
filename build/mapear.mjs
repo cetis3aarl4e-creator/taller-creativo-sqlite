@@ -37,7 +37,7 @@ export function mapear(d) {
   const categorias = d.categorias || [];
   const subcategorias = d.subcategorias || [];
   const productos = d.productos || [];
-  const banners = d.banners || [];
+  const banners = (d.banners || []).slice().sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0));
   const articulos = d.articulos || [];
   const resenas = d.resenas || [];
   const config = d.config || [];
