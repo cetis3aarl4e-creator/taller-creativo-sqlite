@@ -1,5 +1,7 @@
 // ============================================================================
 //  TALLER CREATIVO EK · Backend Node.js con SQLite (todas las funciones)
+//  Propiedad de Taller Creativo EK · diciembre de 2026
+//  Desarrollado por Luis Alan Álvarez Ramírez
 //  Reutiliza los mismos handlers que las Pages Functions (carpeta functions/api).
 //  Uso:  node server.js   (lee .env en esta carpeta o en la raíz)
 // ============================================================================

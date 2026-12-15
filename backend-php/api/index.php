@@ -1,6 +1,8 @@
 <?php
 // ============================================================================
 //  TALLER CREATIVO EK · Backend PHP con SQLite (todas las funciones)
+//  Propiedad de Taller Creativo EK · diciembre de 2026
+//  Desarrollado por Luis Alan Álvarez Ramírez
 //  Expone las mismas rutas /api/* que Cloudflare/Node.
 // ============================================================================
 require __DIR__ . '/lib.php';

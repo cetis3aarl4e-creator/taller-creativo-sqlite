@@ -1,5 +1,7 @@
 /* ============================================================================
    TALLER CREATIVO EK · MOTOR DEL SITIO  (assets/ek.js)
+   Propiedad de Taller Creativo EK · diciembre de 2026
+   Desarrollado por Luis Alan Álvarez Ramírez
    ----------------------------------------------------------------------------
    Un solo archivo (~30 KB, ~9 KB gzip) para TODAS las páginas:
      · Pinta los artículos, filtros, buscador y ordenamientos
@@ -149,6 +151,7 @@
 
   /* ======================= COMPONENTES ======================= */
   function estrellas(r, rv) {
+    r = Number(r) || 0;
     var llenas = Math.floor(r), media = r - llenas >= .35, h = "", i;
     for (i = 0; i < 5; i++) h += '<i class="bi bi-star' + (i < llenas ? "-fill" : (i === llenas && media ? "-half" : "")) + '"></i>';
     return '<span class="ek-stars" title="' + r + ' de 5">' + h + "<b>" + r.toFixed(1) + "</b>" +

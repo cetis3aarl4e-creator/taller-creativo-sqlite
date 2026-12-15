@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  TALLER CREATIVO EK · Almacenamiento de imágenes (R2 en Cloudflare, carpeta
 //  local en Node/PHP). Las URLs públicas siempre son /img/uploads/<ruta>.

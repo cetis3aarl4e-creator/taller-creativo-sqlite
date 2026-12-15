@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // Genera db/seed.sqlite.sql y las migraciones de Cloudflare D1 a partir de db/taller.db
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";

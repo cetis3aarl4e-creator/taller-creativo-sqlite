@@ -1,4 +1,6 @@
 <?php
+// Propiedad de Taller Creativo EK · diciembre de 2026
+// Desarrollado por Luis Alan Álvarez Ramírez
 // ============================================================================
 //  TALLER CREATIVO EK · Utilidades del backend PHP (SQLite)
 //  · .env · JWT HS256 · contraseñas PBKDF2/bcrypt · puente REST sobre PDO

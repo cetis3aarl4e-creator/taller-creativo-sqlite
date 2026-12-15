@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/webhook-mp  →  notificación de Mercado Pago (pago aprobado)
 // 1) Re-consulta el pago en la API de Mercado Pago (fuente de verdad: un tercero
 //    no puede marcar "approved" llamando a este endpoint).

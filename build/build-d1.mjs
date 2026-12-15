@@ -3,6 +3,8 @@
 //  archivos estáticos (site/assets/ek-*.js). Se ejecuta como "build command".
 //  Variables de entorno necesarias (en el proyecto de Pages):
 //    CLOUDFLARE_ACCOUNT_ID, D1_DATABASE_ID, CLOUDFLARE_API_TOKEN
+//  Propiedad de Taller Creativo EK · diciembre de 2026
+//  Desarrollado por Luis Alan Álvarez Ramírez
 // ============================================================================
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

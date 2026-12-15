@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 /* ============================================================================
    TALLER CREATIVO EK · Configurador de Área de Impresión (print_area)
    ----------------------------------------------------------------------------

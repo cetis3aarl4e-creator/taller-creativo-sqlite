@@ -84,3 +84,9 @@ Este repositorio público incluye `db/taller.db`, `db/seed.sqlite.sql` y `migrat
   - Mercado Pago: `https://<dominio>/api/webhook-mp`
 - Las claves (JWT, Stripe, Mercado Pago, Resend) van en variables de entorno; `.env` está en `.gitignore`.
 - No se usa Supabase en tiempo de ejecución: ni URL, ni claves, ni Storage.
+
+## Propiedad y créditos
+
+Propiedad de Taller Creativo EK · diciembre de 2026. Todos los derechos reservados.
+
+Desarrollado por Luis Alan Álvarez Ramírez.

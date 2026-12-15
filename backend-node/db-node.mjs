@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // Adaptador de node:sqlite con la misma interfaz que usa el puente REST (parecida a D1).
 import { DatabaseSync } from "node:sqlite";
 

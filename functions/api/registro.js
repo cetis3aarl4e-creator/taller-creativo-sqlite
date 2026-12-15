@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/registro  →  crea una cuenta de CLIENTE
 import { json, cors, signJwt } from "../_lib/auth.mjs";
 import { rest } from "../_lib/db.mjs";

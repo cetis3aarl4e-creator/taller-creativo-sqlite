@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/webhook  →  webhook de Stripe (checkout.session.completed)
 // 1) Verifica la firma del webhook (HMAC-SHA256 con WebCrypto).
 // 2) Crea el Pedido + DetallePedido en Supabase.

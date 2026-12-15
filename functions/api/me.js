@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // GET /api/me  →  valida el token y devuelve la sesión actual
 import { json, cors, verifyJwt, tokenDe } from "../_lib/auth.mjs";
 

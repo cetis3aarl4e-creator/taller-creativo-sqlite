@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  TALLER CREATIVO EK · Metadatos de tablas para SQLite/D1
 //  Lista de columnas, columnas JSON (arrays/objetos) y columnas booleanas.

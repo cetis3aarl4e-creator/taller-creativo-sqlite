@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  TALLER CREATIVO EK · Mapeo de filas (SQLite/D1) → archivos estáticos
 //  Recibe los datos ya normalizados y devuelve el contenido de:
@@ -119,7 +123,7 @@ export function mapear(d) {
 
   const bloquesPagina = (pagina[0] && pagina[0].bloques) || [];
 
-  const ekData = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano */\nwindow.EK_DATA = " +
+  const ekData = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano\n   Propiedad de Taller Creativo EK · diciembre de 2026\n   Desarrollado por Luis Alan Álvarez Ramírez */\nwindow.EK_DATA = " +
     JSON.stringify({ categorias: categoriasJS, banners: bannersJS, productos: productosJS, resenas: resenasJS, faq }, null, 1) +
     ";\n\nwindow.EK_CUPONES = " + JSON.stringify(cuponesJS, null, 1) +
     ";\n\nwindow.EK_PAGINA = " + JSON.stringify({ bloques: bloquesPagina }, null, 1) + ";\n";
@@ -129,7 +133,7 @@ export function mapear(d) {
     if (k === "faq") return;
     EK_CONFIG[k] = tipificar(k, confMap[k]);
   });
-  const ekConfig = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano */\nwindow.EK_CONFIG = " +
+  const ekConfig = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano\n   Propiedad de Taller Creativo EK · diciembre de 2026\n   Desarrollado por Luis Alan Álvarez Ramírez */\nwindow.EK_CONFIG = " +
     JSON.stringify(EK_CONFIG, null, 2) + ";\n";
 
   const conteo = {};
@@ -139,14 +143,14 @@ export function mapear(d) {
     s: s.slug, n: s.nombre, i: s.icono || "bi-tag", ii: s.iconoImagen || null,
     cats: catSubs2List(s.slug), c: conteo[s.slug] || 0,
   }));
-  const ekSubcats = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano */\nwindow.EK_SUBCATS = " +
+  const ekSubcats = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano\n   Propiedad de Taller Creativo EK · diciembre de 2026\n   Desarrollado por Luis Alan Álvarez Ramírez */\nwindow.EK_SUBCATS = " +
     JSON.stringify({ lista: listaSub, mapa: prodSubs, porCat: catSubs }, null, 1) + ";\n";
 
   const posts = articulos.filter((a) => a.publicado).map((a) => ({
     s: a.slug, t: a.titulo, r: a.resumen || "", f: a.fecha || "", a: a.autor || "",
     c: a.categoria || "", kw: a.keywords || "", min: a.minutos || 4, h: a.contenido || "",
   }));
-  const ekBlog = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano */\nwindow.EK_BLOG_POSTS = " +
+  const ekBlog = "/* GENERADO por build/build-sqlite.mjs — NO editar a mano\n   Propiedad de Taller Creativo EK · diciembre de 2026\n   Desarrollado por Luis Alan Álvarez Ramírez */\nwindow.EK_BLOG_POSTS = " +
     JSON.stringify(posts, null, 1) + ";\n";
 
   return {

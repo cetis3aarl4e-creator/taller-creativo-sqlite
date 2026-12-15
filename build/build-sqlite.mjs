@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  TALLER CREATIVO EK · Genera los archivos estáticos del sitio desde SQLite.
 //  Uso:  node build/build-sqlite.mjs

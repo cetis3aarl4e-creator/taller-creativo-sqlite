@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/cotizaciones  →  recibe una solicitud de cotización del público
 // y la guarda en la tabla "Cotizacion". El panel la consulta vía /api/admin.
 import { json, cors } from "../_lib/auth.mjs";

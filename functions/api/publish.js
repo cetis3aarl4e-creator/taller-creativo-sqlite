@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/publish  →  regenera los archivos estáticos (Node/PHP) o dispara el Deploy Hook (Cloudflare)
 import { json, cors, verifyJwt, tokenDe } from "../_lib/auth.mjs";
 

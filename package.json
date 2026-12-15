@@ -1,6 +1,8 @@
 {
   "name": "taller-creativo-sqlite",
   "private": true,
+  "author": "Luis Alan Álvarez Ramírez",
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Tienda Taller Creativo EK adaptada a SQLite (D1 en Cloudflare, SQLite en Node/PHP), sin Supabase.",
   "scripts": {

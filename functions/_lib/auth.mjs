@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  TALLER CREATIVO EK · Utilidades HTTP, JWT (HS256) y contraseñas (PBKDF2)
 //  Sirve igual en Cloudflare Workers/Pages Functions y en Node.js.

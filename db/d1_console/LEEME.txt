@@ -9,9 +9,3 @@ Instrucciones para cargar la base en Cloudflare D1 sin comandos:
 
 Cada bloque contiene varias sentencias SQL; la consola las ejecuta juntas.
 No borres ni reordenes los archivos.
-
-IMPORTANTE: los bloques usan INSERT OR IGNORE. Si ya habías pegado algunos
-y quieres corregir algo, puedes volver a pegar TODOS en orden (01 a 06):
-lo que ya existe se ignora y lo que falta se inserta, sin duplicar.
-Si al pegar Resena aparece 'FOREIGN KEY constraint failed', faltan productos:
-vuelve a pegar 01 y 02 completos y después continúa con 03, 04, 05 y 06.

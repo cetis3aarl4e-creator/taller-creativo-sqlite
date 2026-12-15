@@ -1,4 +1,6 @@
 <?php
+// Propiedad de Taller Creativo EK · diciembre de 2026
+// Desarrollado por Luis Alan Álvarez Ramírez
 // ============================================================================
 //  TALLER CREATIVO EK · Genera los archivos estáticos del sitio desde SQLite
 //  (equivalente PHP de build/build-sqlite.mjs). Lo usa "Publicar cambios".
@@ -68,7 +70,7 @@ function build_site() {
   foreach ($categorias as $c) {
     $categoriasJS[] = [
       's' => $c['slug'], 'n' => $c['nombre'], 'g' => $c['grupo'] ?: 'producto', 'e' => $c['emoji'] ?: '🎁',
-      'orden' => $c['orden'], 'nav' => ($c['enNav'] !== false), 'sidebar' => ($c['enSidebar'] !== false),
+      'orden' => (int)$c['orden'], 'nav' => ($c['enNav'] !== false), 'sidebar' => ($c['enSidebar'] !== false),
       'kw' => $c['keywords'] ?: '', 'd' => $c['descripcion'] ?: '', 'img' => $c['imagen'] ?: null,
       'epoca' => $c['epoca'] ?: null,
     ];
@@ -93,7 +95,7 @@ function build_site() {
     if ($s && isset($prodVariantes[$s])) {
       $prodVariantes[$s][] = [
         'talla' => $v['talla'] ?: null, 'color' => $v['color'] ?: null, 'stock' => (int)$v['stock'],
-        'precio' => $v['precio'] ?: null, 'precioDistribuidor' => $v['precioDistribuidor'] ?: null,
+        'precio' => $v['precio'] ? (float)$v['precio'] : null, 'precioDistribuidor' => $v['precioDistribuidor'] ? (float)$v['precioDistribuidor'] : null,
         'imagen' => $v['imagen'] ?: null, 'imagen_personalizacion' => $v['imagen_personalizacion'] ?: null,
         'print_area' => $v['print_area'] ?: null, 'areas_campos' => $v['areas_campos'] ?: null,
       ];
@@ -103,8 +105,8 @@ function build_site() {
   $productosJS = [];
   foreach ($productos as $p) {
     $productosJS[] = [
-      'n' => $p['nombre'], 's' => $p['slug'], 'p' => $p['precioMinorista'], 'a' => $p['precioAnterior'] ?: 0,
-      'pd' => $p['precioDistribuidor'] ?: null,
+      'n' => $p['nombre'], 's' => $p['slug'], 'p' => (float)$p['precioMinorista'], 'a' => (float)($p['precioAnterior'] ?: 0),
+      'pd' => $p['precioDistribuidor'] ? (float)$p['precioDistribuidor'] : null,
       'imagen' => $p['imagen'] ?: null,
       'imagenes' => $p['imagenes'] ?: [],
       'imagenes_mini' => $p['imagenes_mini'] ?: null,
@@ -115,7 +117,7 @@ function build_site() {
       'print_areas' => $p['print_areas'] ?: [],
       'personalizacion_campos' => $p['personalizacion_campos'] ?: [],
       'c' => $prodCats[$p['slug']] ?? [], 'col' => $p['colores'] ?: [], 't' => $p['tallas'] ?: [],
-      'st' => $p['stock'], 'v' => $p['vendidos'], 'r' => $p['calificacion'], 'b' => _badge($p),
+      'st' => (int)$p['stock'], 'v' => (int)$p['vendidos'], 'r' => (float)$p['calificacion'], 'b' => _badge($p),
       'd' => $p['descripcion'] ?: '', 'f' => $p['caracteristicas'] ?: [], 'kw' => $p['keywords'] ?: '',
       'variantes' => $prodVariantes[$p['slug']] ?? [],
     ];
@@ -123,12 +125,12 @@ function build_site() {
 
   $resenasJS = [];
   foreach ($resenas as $r) {
-    $resenasJS[] = ['n' => $r['autor'], 'c' => $r['ciudad'] ?: '', 'e' => $r['estrellas'], 'f' => $r['fecha'] ?: '', 'p' => $prodSlug[$r['productoId']] ?? '', 't' => $r['comentario']];
+    $resenasJS[] = ['n' => $r['autor'], 'c' => $r['ciudad'] ?: '', 'e' => (int)$r['estrellas'], 'f' => $r['fecha'] ?: '', 'p' => $prodSlug[$r['productoId']] ?? '', 't' => $r['comentario']];
   }
 
   $cuponesJS = [];
   foreach ($cupones as $c) {
-    if ($c['activo'] !== false && $c['activo'] !== 0) $cuponesJS[$c['codigo']] = ['tipo' => $c['tipo'], 'val' => $c['valor'], 'min' => $c['minimo'], 'txt' => $c['texto'] ?: ''];
+    if ($c['activo'] !== false && $c['activo'] !== 0) $cuponesJS[$c['codigo']] = ['tipo' => $c['tipo'], 'val' => (float)$c['valor'], 'min' => (float)$c['minimo'], 'txt' => $c['texto'] ?: ''];
   }
 
   $confMap = [];
@@ -137,7 +139,7 @@ function build_site() {
   if (isset($confMap['faq'])) { $d = json_decode($confMap['faq'], true); if (is_array($d)) $faq = $d; }
   $bloques = (!empty($pagina[0]['bloques']) && is_array($pagina[0]['bloques'])) ? $pagina[0]['bloques'] : [];
 
-  $cab = "/* GENERADO por backend-php/api/build.php — NO editar a mano */\n";
+  $cab = "/* GENERADO por backend-php/api/build.php — NO editar a mano\n   Propiedad de Taller Creativo EK · diciembre de 2026\n   Desarrollado por Luis Alan Álvarez Ramírez */\n";
   $ekData = $cab . "window.EK_DATA = " . _js_json(['categorias' => $categoriasJS, 'banners' => $bannersJS, 'productos' => $productosJS, 'resenas' => $resenasJS, 'faq' => $faq]) .
     ";\n\nwindow.EK_CUPONES = " . _js_json($cuponesJS) . ";\n\nwindow.EK_PAGINA = " . _js_json(['bloques' => $bloques]) . ";\n";
 

@@ -1,5 +1,7 @@
 // ============================================================================
 //  TALLER CREATIVO EK · Puente REST compatible con PostgREST sobre SQLite/D1
+//  Propiedad de Taller Creativo EK · diciembre de 2026
+//  Desarrollado por Luis Alan Álvarez Ramírez
 // ----------------------------------------------------------------------------
 //  Los endpoints del proyecto hablan con rutas tipo:
 //    GET    /rest/v1/Producto?select=*&order=nombre.asc

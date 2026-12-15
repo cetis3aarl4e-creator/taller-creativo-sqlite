@@ -1,5 +1,7 @@
 /* ============================================================================
    TALLER CREATIVO EK · Constructor visual (assets/ek-page.js)
+   Propiedad de Taller Creativo EK · diciembre de 2026
+   Desarrollado por Luis Alan Álvarez Ramírez
    ----------------------------------------------------------------------------
    Renderiza los bloques de la página de inicio que vienen en assets/ek-data.js
    (window.EK_PAGINA), generados por el build desde SQLite. Si no hay bloques,

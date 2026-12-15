@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/admin  →  proxy protegido del panel administrativo (SQLite/D1)
 // Solo administradores autenticados. Mantiene el mismo contrato que usaba Supabase/PostgREST.
 import { json, cors, verifyJwt, tokenDe } from "../_lib/auth.mjs";

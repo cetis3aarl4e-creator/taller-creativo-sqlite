@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/checkout-mp  →  crea una preferencia de Mercado Pago con PRECIOS REVALIDADOS EN EL SERVIDOR.
 // Igual que /api/checkout: el navegador manda slug/cantidad/talla/color y aquí se
 // recalculan precios, cupón y envío contra Supabase. La clave vive solo en el servidor.

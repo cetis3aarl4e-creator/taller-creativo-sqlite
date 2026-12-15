@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // ============================================================================
 //  Exporta los datos actuales de Supabase a db/taller.db (SQLite).
 //  Uso:  node build/exportar-supabase.mjs

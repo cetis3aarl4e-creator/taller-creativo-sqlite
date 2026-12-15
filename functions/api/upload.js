@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/upload  →  sube una imagen (R2 en Cloudflare, carpeta local en Node/PHP)
 // Solo administradores. Recibe { base64, nombre, tipo } y devuelve la URL pública.
 import { json, cors, verifyJwt, tokenDe } from "../_lib/auth.mjs";

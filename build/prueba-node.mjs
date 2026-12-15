@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // Prueba de humo del backend Node/SQLite. Uso: node build/prueba-node.mjs
 const BASE = process.env.PRUEBA_URL || "http://localhost:3000";
 

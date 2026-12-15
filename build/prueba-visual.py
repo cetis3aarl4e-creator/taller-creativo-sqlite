@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# Propiedad de Taller Creativo EK · diciembre de 2026
+# Desarrollado por Luis Alan Álvarez Ramírez
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 from playwright.sync_api import sync_playwright

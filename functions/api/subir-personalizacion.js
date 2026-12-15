@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // POST /api/subir-personalizacion  →  sube la imagen compuesta del cliente (público)
 import { json, cors } from "../_lib/auth.mjs";
 import { guardarImagen } from "../_lib/storage.mjs";

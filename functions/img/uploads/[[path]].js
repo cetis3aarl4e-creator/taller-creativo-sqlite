@@ -1,3 +1,7 @@
+/*
+ * Propiedad de Taller Creativo EK · diciembre de 2026
+ * Desarrollado por Luis Alan Álvarez Ramírez
+ */
 // Sirve /img/uploads/<ruta> desde el bucket R2 (binding IMAGENES) en Cloudflare Pages.
 export async function onRequest(context) {
   const metodo = context.request.method;
